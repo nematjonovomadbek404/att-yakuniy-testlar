@@ -1,0 +1,81 @@
+/* style.css - modern & clear UI, responsive */
+
+/* base */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg,#f0f4ff 0%, #eef6ff 100%);
+  color:#102a43;
+  display:flex;
+  justify-content:center;
+  padding:28px 12px;
+}
+
+/* container */
+.container{
+  width:100%;
+  max-width:760px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 30px rgba(16,42,67,0.08);
+  padding:22px;
+}
+
+/* headings */
+h1{font-size:1.25rem;text-align:center;color:#123; margin:0 0 12px}
+
+/* settings */
+#settings{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}
+select,input[type="file"], input[type="number"]{
+  padding:8px;border-radius:8px;border:1px solid #d1e3ff;background:#fbfdff;
+  color: #0b2545;
+  font-size:0.98rem;
+}
+/* Make option text visible always (best-effort; some browsers limit styling) */
+option { color: #0b2545; background: #ffffff; }
+
+/* Remove ugly spinner on some browsers (if desired) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  width: 120px;
+}
+
+/* Buttons */
+button{padding:9px 12px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+button.secondary{background:transparent;color:#2563eb;border:1px solid #cfe0ff}
+button.danger{background:#ef4444}
+.small{font-size:0.85rem;color:#5b6b7a}
+.message{padding:8px;border-radius:8px;background:#f8fafc;border:1px solid #eef6ff;color:#354b6b}
+
+/* quiz area */
+.hidden{display:none}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.timer{background:#f1f6ff;padding:8px;border-radius:8px;font-weight:600;color:#1e3a8a}
+.progress{font-weight:600;color:#334155}
+.question-block{font-size:1.06rem;padding:14px;border-radius:10px;background:#f8fafc;border:1px solid #eef6ff;margin-bottom:12px}
+.answers-block{display:flex;flex-direction:column;gap:10px}
+.answer-btn{padding:10px;border-radius:10px;border:1px solid #dbeafe;background:#fff;text-align:left;cursor:pointer;font-weight:600}
+.answer-btn:hover{background:#eef4ff;color:#05223b} /* ensure contrast on hover */
+.answer-btn.correct{background:#d1fae5;border-color:#34d399;color:#064e3b}
+.answer-btn.wrong{background:#ffebee;border-color:#fca5a5;color:#7f1d1d}
+.result{min-height:22px;margin-top:8px;font-weight:700;text-align:center}
+
+/* controls */
+.controls{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+
+/* finish */
+#reviewArea{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.review-item{padding:10px;border-radius:8px;border:1px solid #eef6ff;background:#fcfeff}
+
+/* responsive */
+@media(max-width:600px){
+  .row{flex-direction:column;align-items:stretch}
+  .controls{flex-direction:column;align-items:stretch}
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test platforma — Ma'lumotlar bazasi va SQL</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://images.seeklogo.com/logo-png/14/1/uefa-champions-league-logo-png_seeklogo-144159.png">
+</head>
+<body>
+    <div class="container">
+        <h1>Test platforma — Ma'lumotlar bazasi va SQL</h1>
+
+        <div id="settings">
+            <label for="testSelect">Test paketini tanlang yoki yangi JSON yuklang:</label>
+            <div class="row">
+                <select id="testSelect">
+                    <option value="built-in">Ma'lumotlar bazasi va SQL (default)</option>
+                </select>
+                <input type="file" id="importFile" accept=".json">
+                <button id="importBtn">JSON import qilish</button>
+            </div>
+
+            <label for="numQuestions">Test savollar sonini kiriting (raqam bilan):</label>
+            <!-- O'zgartirilgan: select o'rniga number input -->
+            <input id="numQuestions" type="number" min="1" max="500" step="1" value="10" />
+
+            <div class="row" style="margin-top:8px">
+                <button id="startBtn">Testni boshlash</button>
+                <button id="previewBtn" class="secondary">Testni ko'rib chiqish (preview)</button>
+            </div>
+
+            <div id="help" class="message small">
+                Qisqacha: yangi test qo'shish uchun tests/sql.json fayliga o'zingiz yuborgan savollarni JSON formatida joylashtiring yoki bu yerga JSON fayl yuklang.
+            </div>
+        </div>
+
+        <div id="quiz" class="hidden">
+            <div class="top-row">
+                <div class="timer">Qolgan vaqt: <span id="timer">60</span> soniya</div>
+                <div class="progress">Savol: <span id="progress">0</span>/<span id="total">0</span></div>
+            </div>
+
+            <div id="question" class="question-block"></div>
+            <div id="answers" class="answers-block"></div>
+
+            <div id="result" class="result"></div>
+
+            <div class="controls">
+                <button id="prevBtn" class="secondary hidden">Oldingi</button>
+                <button id="nextBtn" class="hidden">Keyingi</button>
+                <button id="submitBtn" class="danger hidden">Testni topshirish</button>
+            </div>
+        </div>
+
+        <div id="finish" class="hidden">
+            <h2>Test yakunlandi!</h2>
+            <p id="finalScore"></p>
+            <div id="reviewArea"></div>
+            <div style="margin-top:12px">
+                <button id="restartBtn">Qayta boshlash</button>
+                <button id="backToSettings" class="secondary">Test paketiga qaytish</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
